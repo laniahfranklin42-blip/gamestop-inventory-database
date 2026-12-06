@@ -1,0 +1,22 @@
+digraph ERD {
+    graph [rankdir=LR];
+    node [shape=record, style=filled, fillcolor=lightgray];
+
+    store [label="{STORE|PK store_id|store_name|location}"];
+    supplier [label="{SUPPLIER|PK supplier_id|supplier_name}"];
+    products [label="{PRODUCTS|PK product_id|product_name|category|price|FK supplier_id}"];
+    inventory [label="{INVENTORY|PK inventory_id|FK store_id|FK product_id|quantity}"];
+    customer [label="{CUSTOMER|PK customer_id|first_name|last_name|email}"];
+    employee [label="{EMPLOYEE|PK employee_id|employee_name|FK store_id}"];
+    orders [label="{CUSTOMER_ORDER|PK order_id|FK customer_id|FK store_id|order_date}"];
+    items [label="{ORDER_ITEM|PK order_item_id|FK order_id|FK product_id|quantity|unit_price}"];
+
+    supplier -> products;
+    store -> inventory;
+    products -> inventory;
+    store -> employee;
+    customer -> orders;
+    store -> orders;
+    orders -> items;
+    products -> items;
+}

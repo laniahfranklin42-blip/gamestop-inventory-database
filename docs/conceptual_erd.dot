@@ -1,0 +1,13 @@
+digraph ERD {
+    graph [rankdir=LR];
+    node [shape=box, style=filled, fillcolor=lightblue];
+
+    SUPPLIER -> PRODUCTS [label="1 to many"];
+    STORE -> INVENTORY [label="1 to many"];
+    PRODUCTS -> INVENTORY [label="1 to many"];
+    STORE -> EMPLOYEE [label="1 to many"];
+    CUSTOMER -> CUSTOMER_ORDER [label="1 to many"];
+    STORE -> CUSTOMER_ORDER [label="1 to many"];
+    CUSTOMER_ORDER -> ORDER_ITEM [label="1 to many"];
+    PRODUCTS -> ORDER_ITEM [label="1 to many"];
+}
